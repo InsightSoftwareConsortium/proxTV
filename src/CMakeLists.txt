@@ -29,13 +29,18 @@ set(sources
     )
 
 add_library(proxTV ${sources})
-target_sources(
+# Expose public headers via the include directory. Using a plain
+# target_include_directories (instead of a FILE_SET HEADERS, which needs
+# CMake >= 3.23) keeps the minimum CMake version at 3.12.
+target_include_directories(
     proxTV
   PUBLIC
-    FILE_SET HEADERS
-    FILES
-        ${headers}
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
+    $<INSTALL_INTERFACE:${proxTV_INSTALL_INCLUDE_DIR}>
 )
+if(proxTV_INSTALL_DEVELOPMENT)
+    install(FILES ${headers} DESTINATION ${proxTV_INSTALL_INCLUDE_DIR})
+endif()
 
 set_target_properties(proxTV PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS 1)
 target_compile_definitions(proxTV PUBLIC NOMATLAB)
