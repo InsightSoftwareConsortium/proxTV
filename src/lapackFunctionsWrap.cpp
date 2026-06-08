@@ -8,7 +8,8 @@
 #include "lapackFunctionsWrap.h"
 
 #ifndef PROXTV_USE_LAPACK // USE_EIGEN
-#include <Eigen/Dense>
+#include "itk_eigen.h"
+#include ITK_EIGEN(Dense)
 void dpttrf_plus_dpttrs_eigen( lapack_int* n, double* d, double* e, double *b)
 {
     using EigenMatrix = Eigen::MatrixXd;
