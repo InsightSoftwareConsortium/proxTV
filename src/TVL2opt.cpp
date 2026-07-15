@@ -219,7 +219,8 @@ int morePG_TV2(double *y,double lambda,double *x,double *info,int n,Workspace *w
 
     #define NORM(x,n,i,tmp) \
         tmp = 0; \
-        for(i=0;i<n;i++) tmp += x[i]*x[i]; tmp = sqrt(tmp);
+        for(i=0;i<n;i++) tmp += x[i]*x[i]; \
+        tmp = sqrt(tmp);
 
     #define FREE \
         if(!ws) { \
@@ -472,7 +473,8 @@ int PG_TV2(double *y,double lambda,double *x,double *info,int n){
 
     #define NORM(x,n,i,tmp) \
         tmp = 0; \
-        for(i=0;i<n;i++) tmp += x[i]*x[i]; tmp = sqrt(tmp);
+        for(i=0;i<n;i++) tmp += x[i]*x[i]; \
+        tmp = sqrt(tmp);
 
     #define FREE \
         if(p) free(p); \
