@@ -69,6 +69,8 @@ int PD_TV(double *y,double *lambdas,double *norms,double *dims,double *x,double 
         if(info) info[INFO_RC] = RC_ERROR;\
         return 0;
 
+    if(npen < 1) { if(info) info[INFO_RC] = RC_ERROR; return 0; }
+
     /* Set number of threads */
     nThreads = (ncores > 1) ? ncores : 1;
     #ifdef DEBUG
@@ -298,6 +300,8 @@ int PDR_TV(double *y,double *lambdas,double *norms,double *dims,double *x,double
         FREE \
         if(info) info[INFO_RC] = RC_ERROR;\
         return 0;
+
+    if(npen < 1) { if(info) info[INFO_RC] = RC_ERROR; return 0; }
 
     /* Set number of threads */
     nThreads = (ncores > 1) ? ncores : 1;
